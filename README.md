@@ -12,6 +12,8 @@ Live at https://chaletfortuna.github.io/Margarita/ once GitHub Pages is enabled.
 - `images/` — optimised photos of the villa; `images/guide/` — photos used in the welcome guide
 - `guide/` — the **encrypted** welcome guide and guest logins (generated, safe to publish)
 - `guide-src/` — the readable guide, the guest list and the key (**git-ignored — never upload**)
+- `legal.html` — legal notice and privacy policy (EN/FR/DE), linked from every footer
+- `legal.js` — **the tourist-rental registration number** (`REG_NO`): fill it in once issued and it shows in the footer, the booking section and the legal notice
 - `availability.json` — booked dates shown in the calendar (rewritten daily by the workflow)
 - `scripts/sync_ical.py` — fetches the Airbnb and VRBO iCal feeds and rewrites `availability.json`
 - `scripts/build_guide.py` — encrypts the welcome guide and the guest logins

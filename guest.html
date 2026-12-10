@@ -236,7 +236,7 @@ footer a{color:#f0e6d8}
 </div>
 <div class="lightbox" id="lightbox"><img id="lbImg" src="" alt=""></div>
 <footer>
-<div class="container">© <span id="year"></span> Villa Margarita, Beaulieu-sur-Mer · <a href="index.html" id="footLink">chaletfortuna.github.io/Margarita</a></div>
+<div class="container">© <span id="year"></span> Villa Margarita, Beaulieu-sur-Mer · <a href="index.html" id="footLink">chaletfortuna.github.io/Margarita</a> · <a href="legal.html">Legal notice · Privacy</a><span class="reg-line" hidden> · Reg. no. <span class="reg-no"></span></span></div>
 </footer>
 <script>
 /* The guide is stored encrypted (AES-256-GCM) in guide/content.enc.json.
@@ -427,5 +427,6 @@ if(s && s.k) openGuide(await decryptGuide(s.k), s.name);
 }catch{ try{sessionStorage.removeItem(SKEY);}catch{} }
 })();
 </script>
+<script src="legal.js"></script>
 </body>
 </html>

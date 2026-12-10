@@ -27,6 +27,12 @@ section{padding:88px 0}
 h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:26px;max-width:18ch}
 .video-frame{position:relative;aspect-ratio:16/9;width:100%;max-width:960px;border-radius:8px;overflow:hidden;background:#0f3a57;box-shadow:0 10px 30px rgba(15,58,87,.15)}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-play{position:absolute;inset:0;width:100%;border:0;background:#0f3a57 url(images/hero.jpg) center/cover;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:1.1rem;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.video-play::before{content:"";position:absolute;inset:0;background:rgba(15,58,87,.45)}
+.video-play>*{position:relative}
+.video-play .vp-icon{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.9);color:#0f3a57;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-shadow:none}
+.video-play small{font-size:.78rem;opacity:.9;max-width:80%}
+.book-reg{font-size:.85rem;margin:6px 0 0;opacity:.85}
 .video-link{margin-top:12px;font-size:.88rem;color:var(--muted)}
 .video-link a{color:inherit}
 h2 em{font-style:italic;font-weight:500}
@@ -266,7 +272,7 @@ footer small{color:#8fa9bd;display:block;border-top:1px solid rgba(255,255,255,.
 <section id="video" class="video">
   <div class="container">
     <h2 data-i18n="vid_title">A short film of the villa</h2>
-    <div class="video-frame"><iframe src="https://drive.google.com/file/d/1wUSsdQPEAEthxRqkrhaFKLwV6766Lxb6/preview" title="Villa Margarita — welcome video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="video-frame" id="videoFrame"><button type="button" class="video-play" id="videoPlay"><span class="vp-icon">▶</span><span data-i18n="vid_play">Play the video</span><small data-i18n="vid_note">Hosted on Google Drive: Google may set cookies once you press play.</small></button></div>
     <p class="video-link"><span data-i18n="vid_fallback">Video not playing?</span> <a href="https://drive.google.com/file/d/1wUSsdQPEAEthxRqkrhaFKLwV6766Lxb6/view" target="_blank" rel="noopener" data-i18n="vid_open">Open it in Google Drive</a></p>
   </div>
 </section>
@@ -307,6 +313,7 @@ footer small{color:#8fa9bd;display:block;border-top:1px solid rgba(255,255,255,.
         <p data-i18n="book_p">Book through Airbnb or VRBO, or write to us directly for longer stays, special requests or a quote with no platform fees.</p>
         <a class="btn btn-white" href="https://www.airbnb.com/rooms/20203939" target="_blank" rel="noopener" data-i18n="book_airbnb">Book on Airbnb ★ 5.0</a>
         <a class="btn btn-ghost" href="https://www.vrbo.com/en-gb/p10925545" target="_blank" rel="noopener" data-i18n="book_vrbo">Book on VRBO 10/10</a>
+        <p class="reg-line book-reg" hidden><span data-i18n="foot_reg">Tourist rental registration no.</span> <span class="reg-no"></span></p>
         <div class="direct">
           <span data-i18n="book_direct">Direct enquiries:</span><br>
           <a href="mailto:villa.margarita.beaulieu@gmail.com?Subject=Villa%20Margarita">villa.margarita.beaulieu@gmail.com</a>
@@ -367,7 +374,7 @@ footer small{color:#8fa9bd;display:block;border-top:1px solid rgba(255,255,255,.
         <a href="https://www.beaulieusurmer.fr" target="_blank" rel="noopener">beaulieusurmer.fr</a>
       </div>
     </div>
-    <small>© <span id="year"></span> Villa Margarita, Beaulieu-sur-Mer</small>
+    <small>© <span id="year"></span> Villa Margarita, Beaulieu-sur-Mer · SARL VILLA MARGARITA, RCS Nice 511 854 846<span class="reg-line" hidden> · <span data-i18n="foot_reg">Tourist rental registration no.</span> <span class="reg-no"></span></span> · <a href="legal.html" data-i18n="foot_legal">Legal notice</a> · <a href="legal.html#privacy" data-i18n="foot_privacy">Privacy</a></small>
   </div>
 </footer>
 
@@ -413,6 +420,7 @@ en:{
   guest_p:"Getting here, the gate and alarm codes, Wi-Fi, how the pool alarm works, and our favourite walks, beaches and restaurants along the coast — in your private guest area.",
   guest_cta:"Open the guest area",
   foot_tag:"Villa with heated pool and sea view, Beaulieu-sur-Mer, French Riviera",foot_contact:"Reservations",foot_links:"Find us on",
+ foot_reg:"Tourist rental registration no.",foot_legal:"Legal notice",foot_privacy:"Privacy",vid_play:"Play the video",vid_note:"Hosted on Google Drive: Google may set cookies once you press play.",
   months:["January","February","March","April","May","June","July","August","September","October","November","December"],
   days:["Mo","Tu","We","Th","Fr","Sa","Su"]
 },
@@ -455,6 +463,7 @@ fr:{
   guest_p:"L'accès à la villa, les codes du portail et de l'alarme, le Wi-Fi, le fonctionnement de l'alarme de piscine, et nos balades, plages et restaurants préférés sur la côte — dans votre espace voyageurs privé.",
   guest_cta:"Ouvrir l'espace voyageurs",
   foot_tag:"Villa avec piscine chauffée et vue mer, Beaulieu-sur-Mer, Côte d'Azur",foot_contact:"Réservations",foot_links:"Retrouvez-nous sur",
+ foot_reg:"N° d'enregistrement du meublé de tourisme",foot_legal:"Mentions légales",foot_privacy:"Confidentialité",vid_play:"Lancer la vidéo",vid_note:"Hébergée sur Google Drive : Google peut déposer des cookies quand vous la lancez.",
   months:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
   days:["Lu","Ma","Me","Je","Ve","Sa","Di"]
 },
@@ -497,6 +506,7 @@ de:{
   guest_p:"Anreise, Tor- und Alarmcodes, WLAN, wie der Poolalarm funktioniert, und unsere liebsten Spaziergänge, Strände und Restaurants an der Küste — in Ihrem privaten Gästebereich.",
   guest_cta:"Gästebereich öffnen",
   foot_tag:"Villa mit beheiztem Pool und Meerblick, Beaulieu-sur-Mer, Côte d'Azur",foot_contact:"Reservierungen",foot_links:"Sie finden uns auf",
+ foot_reg:"Registriernummer der Ferienunterkunft",foot_legal:"Impressum",foot_privacy:"Datenschutz",vid_play:"Video abspielen",vid_note:"Auf Google Drive gespeichert: Google kann beim Abspielen Cookies setzen.",
   months:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
   days:["Mo","Di","Mi","Do","Fr","Sa","So"]
 }
@@ -590,8 +600,15 @@ document.addEventListener('keydown',e=>{
 /* ===================== MISC ===================== */
 document.getElementById('burger').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+document.getElementById('videoPlay').onclick=()=>{
+  const f=document.createElement('iframe');
+  f.src='https://drive.google.com/file/d/1wUSsdQPEAEthxRqkrhaFKLwV6766Lxb6/preview';
+  f.title='Villa Margarita — welcome video'; f.allow='autoplay; fullscreen'; f.allowFullscreen=true;
+  document.getElementById('videoFrame').replaceChildren(f);
+};
 document.getElementById('year').textContent=new Date().getFullYear();
 applyLang(lang);
 </script>
+<script src="legal.js"></script>
 </body>
 </html>
