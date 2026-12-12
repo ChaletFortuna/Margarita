@@ -1,13 +1,15 @@
 # Villa Margarita — Website
 
-Trilingual (EN/FR/DE) website for Villa Margarita, Beaulieu-sur-Mer, with a reservation
+Four-language (EN/FR/DE/IT) website for Villa Margarita, Beaulieu-sur-Mer, with a reservation
 calendar synced from Airbnb & VRBO and a private guest area (welcome guide behind a login).
 
 Live at https://chaletfortuna.github.io/Margarita/ once GitHub Pages is enabled.
 
 ## Files
 
-- `index.html` — the whole public site (design, 3 languages, gallery, calendar)
+- `index.html` — the whole public site (design, 4 languages, gallery, calendar, direct-booking enquiry form, Google search data)
+- `sitemap.xml` — the list of pages (EN/FR/DE/IT) to submit to Google Search Console
+- `favicon.svg` — browser-tab icon
 - `guest.html` — the guest area: login + the welcome guide
 - `images/` — optimised photos of the villa; `images/guide/` — photos used in the welcome guide
 - `guide/` — the **encrypted** welcome guide and guest logins (generated, safe to publish)
