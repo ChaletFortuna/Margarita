@@ -3,7 +3,7 @@
 Four-language (EN/FR/DE/IT) website for Villa Margarita, Beaulieu-sur-Mer, with a reservation
 calendar synced from Airbnb & VRBO and a private guest area (welcome guide behind a login).
 
-Live at https://chaletfortuna.github.io/Margarita/ once GitHub Pages is enabled.
+Live at https://villamargarita-beaulieu.com/ (domain registered at OVHcloud, DNS pointing at GitHub Pages; the `CNAME` file sets the custom domain).
 
 ## Files
 
