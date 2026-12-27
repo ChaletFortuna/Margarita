@@ -7,7 +7,8 @@ Merge every list of guests of this property into one, and raise the alarm for bo
                                   [--summary SUMMARY.json]
 
 - Same reservation number in several lists = one stay. The widest dates win, so access is never too short.
-  Direct stays are matched on their arrival day.
+  Direct stays are matched on their arrival day. Their password comes from the lists made on the Mac; the one in the
+  Drive file (first list) is used only when no other list has the stay.
 - Access always opens 30 days before arrival and closes 1 day after departure.
 - "cancelled" in any list closes the stay.
 - Login: the one given in a list, else the family name; compound names also work with the last word only.
@@ -71,13 +72,16 @@ for path in a.lists + ([a.direct] if a.direct else []):
             nocode.append(r); continue
         key = code
         if r.get("platform") == "Direct":
-            key = f"{code}|{arr}"                  # one direct stay per arrival day
+            key = f"direct|{arr}"                  # one direct stay per arrival day
         s = stays.get(key)
         if s and (arr >= s["dep"] or dep <= s["arr"]) and not s["names"].keys() & logins(r["guest"]).keys():
             nocode.append(dict(r, wrong=s["guest"])); continue
         if not s:
             s = stays[key] = dict(names={}, arr=arr, dep=dep, guest=r["guest"], platform=r["platform"], cancelled=False,
-                                  code=r["password"], src=[])
+                                  old=[], codes=[], src=[])
+        pw = s["old" if path == a.lists[0] else "codes"]
+        if code not in map(norm_resno, pw):
+            pw.append(r["password"])
         s["arr"], s["dep"] = min(s["arr"], arr), max(s["dep"], dep)
         s["cancelled"] |= "cancel" in r.get("status", "").lower()
         s["src"] += [Path(path).stem] if Path(path).stem not in s["src"] else []
@@ -85,14 +89,16 @@ for path in a.lists + ([a.direct] if a.direct else []):
         if r.get("login"):
             s["names"][norm_name(r["login"])] = r["login"]
 
+for s in stays.values():
+    s["codes"] = s["codes"] or s["old"]
 booked = [(date(b["start"]), date(b["end"])) for b in json.loads(Path(a.availability).read_text())["booked"]]
 with open(a.out, "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n"); w.writerow(HEAD)
     for r in fixed:
         w.writerow([r.get(h, "") for h in HEAD])
     for s in sorted(stays.values(), key=lambda s: s["arr"]):
-        for login in s["names"].values():
-            w.writerow([login, s["code"], s["arr"] - 30 * DAY, s["dep"] + DAY, s["arr"], s["dep"], s["guest"], s["platform"],
+        for login, code in [(l, c) for c in s["codes"] for l in s["names"].values()]:
+            w.writerow([login, code, s["arr"] - 30 * DAY, s["dep"] + DAY, s["arr"], s["dep"], s["guest"], s["platform"],
                         "", "cancelled" if s["cancelled"] else "scheduled"])
         if s["dep"] >= today:
             print(f"{'CANCELLED' if s['cancelled'] else 'ok':<10}{s['arr']} -> {s['dep']}  {s['guest']} "
@@ -124,6 +130,6 @@ for w in warn:
 if a.summary:
     Path(a.summary).write_text(json.dumps(dict(today=str(today), warnings=warn, stays=[
         dict(guest=s["guest"], platform=s["platform"], arrival=str(s["arr"]), departure=str(s["dep"]), opens=str(s["arr"] - 30 * DAY),
-             closes=str(s["dep"] + DAY), logins=[l for l in s["names"].values()], password=s["code"], src=s["src"],
+             closes=str(s["dep"] + DAY), logins=[l for l in s["names"].values()], passwords=s["codes"], src=s["src"],
              cancelled=s["cancelled"]) for s in sorted(stays.values(), key=lambda s: s["arr"]) if s["dep"] + DAY >= today]),
         indent=1, ensure_ascii=False))
