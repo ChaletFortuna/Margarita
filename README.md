@@ -64,7 +64,7 @@ git add guide/guests.json && git commit -m "Update guest access" && git push
 To edit the guide: change `guide-src/content.html`, then add `--content` to the build command.
 `guide-src/` is git-ignored — never commit it, the access file or the key.
 
-Test login (in the access file): `esnou` / `MARGARITA1`.
+The access file also holds a permanent test login (see the file; never write it here: this repository is public).
 
 ### Edit the guide
 
