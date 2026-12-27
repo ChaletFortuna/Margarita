@@ -7,7 +7,7 @@ Merge every list of guests of this property into one, and raise the alarm for bo
                                   [--summary SUMMARY.json]
 
 - Same reservation number in several lists = one stay. The widest dates win, so access is never too short.
-  Direct guests share one password, so for them it is password + arrival day.
+  Direct stays are matched on their arrival day.
 - Access always opens 30 days before arrival and closes 1 day after departure.
 - "cancelled" in any list closes the stay.
 - Login: the one given in a list, else the family name; compound names also work with the last word only.
@@ -39,7 +39,7 @@ def date(s):
 
 def logins(name):
     words = [w for w in re.sub(r"\(.*?\)", "", name).split() if w != "?"]
-    if any(w.lower() in FAMILY for w in words):        # "Corcos family" -> corcos
+    if any(w.lower() in FAMILY for w in words):        # "Smith family" -> smith
         words = [""] + [w for w in words if w.lower() not in FAMILY]
     out = {" ".join(words[1:]) or name, words[-1]} if words else set()
     for w in list(out):
